@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Boyei malamu — David & Dorcas</title>
+<meta name="claude:search" content="Invitation de mariage numérique interactive pour David et Dorcas, le 24 juillet 2027. L’invité saisit son code, découvre son programme de la journée ou joue à un petit jeu de glisser-déposer pour le dévoiler. Vert émeraude, or et crème, motifs wax. Wedding invitation, faire-part interactif.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+:root{--em:#0b3d2a;--em2:#062619;--gold:#d8b45a;--gold2:#f1dc9b;--cream:#f6efdc;--line:rgba(216,180,90,.45);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--cream);font:19px/1.55 "Cormorant Garamond",Georgia,serif;background:
+radial-gradient(ellipse at 50% 0,#14603f 0,transparent 60%),var(--em2);position:relative}
+/* wax / kuba : losanges et points dorés très discrets */
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.09;background:
+linear-gradient(45deg,transparent 46%,var(--gold) 47% 53%,transparent 54%) 0 0/46px 46px,
+linear-gradient(-45deg,transparent 46%,var(--gold) 47% 53%,transparent 54%) 0 0/46px 46px,
+radial-gradient(circle,var(--gold) 3px,transparent 4px) 23px 23px/46px 46px}
+main{position:relative;max-width:640px;margin:0 auto;padding:28px 20px 60px}
+.frame{border:1px solid var(--gold);outline:1px solid var(--line);outline-offset:6px;padding:34px 22px;margin:8px;background:rgba(6,38,25,.72);border-radius:2px}
+h1,h2,.script{font-family:"Great Vibes","Snell Roundhand",cursive;font-weight:400;color:var(--gold2);margin:0}
+h1{font-size:clamp(44px,12vw,72px);line-height:1.1;text-align:center}
+.names{font-size:clamp(34px,9vw,52px);text-align:center;line-height:1.2}
+.center{text-align:center}
+.sub{font-style:italic;text-align:center;opacity:.9}
+.rule{height:1px;margin:22px auto;width:70%;background:linear-gradient(90deg,transparent,var(--gold),transparent);position:relative}
+.rule::after{content:"♡";position:absolute;left:50%;top:-12px;transform:translateX(-50%);background:#0a3323;padding:0 10px;color:var(--gold);font-size:18px}
+form.login{display:flex;flex-direction:column;gap:12px;align-items:center;margin-top:18px}
+input,textarea,select{font:inherit;color:var(--cream);background:rgba(246,239,220,.08);border:1px solid var(--line);border-radius:3px;padding:10px 14px;width:100%;max-width:340px}
+textarea{max-width:none}
+input:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+.login input{text-align:center;font-size:21px}
+button,.btn{font:600 19px "Cormorant Garamond",Georgia,serif;cursor:pointer;color:var(--em2);background:linear-gradient(var(--gold2),var(--gold));border:0;border-radius:3px;padding:10px 26px;text-decoration:none;display:inline-block}
+.btn.ghost{background:none;color:var(--gold2);border:1px solid var(--gold);padding:7px 16px;font-size:17px}
+.btn[aria-disabled=true]{opacity:.4;pointer-events:none}
+.err{color:#f2b8a0;min-height:1.5em;text-align:center;margin:0}
+.hide{display:none!important}
+.card{border:1px solid var(--line);border-left:4px solid var(--gold);padding:16px 18px;margin:16px 0;background:rgba(246,239,220,.05);border-radius:2px;animation:in .7s ease both}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.card h3{margin:0;font-size:26px;color:var(--gold2);font-weight:600}
+.card .time{font-size:22px;color:var(--gold)}
+.card p{margin:4px 0 10px}
+.todo{font-style:italic;opacity:.65}
+/* Scènes */
+.stage{position:relative;height:300px;margin:14px 0;overflow:hidden;border:1px dashed var(--line);border-radius:4px;touch-action:none;user-select:none;-webkit-user-select:none;background:rgba(6,38,25,.6)}
+.fig{position:absolute;bottom:14px;width:84px;height:176px}.fig svg{width:100%;height:100%;overflow:visible}
+.L{left:6%}.R{right:6%}
+.hole{position:absolute;left:calc(50% - 70px);bottom:2px;width:140px;height:36px;border-radius:50%;background:radial-gradient(#000 55%,#1a1405 80%);border:2px solid var(--gold);box-shadow:0 0 18px var(--gold);transform:scale(0);transition:transform .6s}
+.hole.open{transform:scale(1)}
+.ring{position:absolute;width:56px;height:56px;border-radius:50%;border:7px solid var(--gold);box-shadow:0 0 10px #d8b45a88;top:120px;cursor:grab;touch-action:none;z-index:4;animation:pulse 1.4s ease-in-out infinite}
+.ring.t{animation:none;cursor:grabbing}
+@keyframes pulse{50%{transform:scale(1.15)}}
+.heart{position:absolute;left:calc(50% - 20px);top:40px;font-size:40px;color:var(--gold2);animation:in .6s both;z-index:5}
+.prop{position:absolute;cursor:pointer;touch-action:manipulation;z-index:3}
+.prop:focus-visible{outline:2px solid var(--gold2)}
+.podium{left:calc(50% - 60px);bottom:14px;width:120px;height:210px}
+.chair{position:absolute;bottom:14px;width:70px;height:60px;border:2px solid var(--gold);border-radius:4px 4px 0 0;z-index:0}
+.glow{filter:drop-shadow(0 0 14px #f1dc9b)}
+.nod{animation:nod .8s 2}@keyframes nod{50%{transform:translateY(6px)}}
+.shake{animation:shake .25s}@keyframes shake{25%{transform:translateX(-4px) rotate(-3deg)}75%{transform:translateX(4px) rotate(3deg)}}
+.cord{position:absolute;left:0;top:0;z-index:2;pointer-events:none}.cord{clip-path:inset(0 100% 0 0);animation:wipe 1.8s ease forwards}.cord.out{transition:opacity .6s;opacity:0}@keyframes wipe{to{clip-path:inset(0 0 0 0)}}
+.strand{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.8s ease forwards}@keyframes draw{to{stroke-dashoffset:0}}
+.sun{filter:drop-shadow(0 0 10px #f1dc9b);animation:glow 1.5s infinite alternate}@keyframes glow{from{opacity:.6}to{opacity:1}}
+.gauge{position:absolute;left:calc(50% - 50px);top:8px;width:100px;height:8px;border:1px solid var(--gold);border-radius:4px;overflow:hidden}
+.gauge i{display:block;height:100%;width:0;background:var(--gold);transition:width .2s}
+.cork{position:absolute;left:calc(50% - 6px);width:12px;height:22px;background:var(--gold2);border-radius:3px;z-index:5;animation:cork 1.2s ease-out both}
+@keyframes cork{to{transform:translateY(-230px) rotate(300deg);opacity:0}}
+.liq{position:absolute;left:calc(50% + 60px);bottom:42px;width:38px;height:0;border-radius:0 0 19px 19px/0 0 16px 16px;background:linear-gradient(#f1dc9b,#d8b45a);transition:height 1.2s;opacity:.85}
+.boom{transition:transform .5s,opacity .5s;transform:scale(1.6);opacity:0}
+.dance{animation:dance .5s infinite alternate}@keyframes dance{from{transform:translateY(0) rotate(-5deg)}to{transform:translateY(-16px) rotate(5deg)}}
+.disco{position:absolute;left:calc(50% - 26px);top:-160px;width:52px;height:52px;border-radius:50%;z-index:6;background:repeating-conic-gradient(#fff 0 10deg,#999 10deg 20deg,#d8b45a 20deg 30deg);box-shadow:0 0 30px #fff8;animation:drop 1.5s forwards,spin 3s linear infinite}
+.disco::before{content:"";position:absolute;left:25px;bottom:52px;width:1px;height:160px;background:var(--gold)}
+@keyframes drop{to{top:6px}}@keyframes spin{to{filter:hue-rotate(360deg)}}
+#lights{position:fixed;inset:0;pointer-events:none;z-index:9;opacity:0;transition:opacity 1s;background:conic-gradient(from 0deg at 50% 12%,#d8b45a33,#fff0,#2fd0a033,#fff0,#d8b45a33,#fff0);animation:sweep 6s linear infinite}
+#lights.on{opacity:1}@keyframes sweep{to{filter:hue-rotate(360deg)}}
+.conf{position:absolute;top:-10px;width:8px;height:12px;z-index:7;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(330px) rotate(720deg);opacity:.2}}
+.hint{text-align:center;font-style:italic;color:var(--gold2);min-height:1.6em;margin:0}
+.reward{border:2px solid var(--gold);padding:20px;text-align:center;margin:22px 0;background:rgba(216,180,90,.1);animation:in .8s both}
+.code{font:600 30px/1.2 "Cormorant Garamond",serif;letter-spacing:.14em;color:var(--gold2);margin:8px 0}
+.book{position:relative;width:min(100%,340px);aspect-ratio:3/4;margin:18px auto;perspective:1500px;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:pointer}
+.leaf{position:absolute;inset:0;transform-origin:left center;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.4,.1,.2,1),opacity .2s}
+.leaf.flip{transform:rotateY(-178deg);opacity:0;transition:transform .9s cubic-bezier(.4,.1,.2,1),opacity .3s .6s}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid var(--gold);border-radius:2px;overflow:hidden;box-shadow:0 6px 18px #0008;background:var(--em)}
+.face img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.face.back{transform:rotateY(180deg);background:repeating-linear-gradient(45deg,#0b3d2a 0 12px,#0d4a33 12px 24px)}
+.bookNav{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin-bottom:8px}
+fieldset{border:1px solid var(--line);margin:12px 0;padding:10px 14px}
+label{display:block;margin:6px 0}
+label.in{max-width:340px}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
+.row .btn{flex:0 0 auto}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}}
+:root[data-theme=x]{}
+</style>
+</head>
+<body>
+<main>
+<div class="frame">
+
+<!-- ÉCRAN 1 : accueil -->
+<section id="welcome">
+  <h1>Boyei malamu</h1>
+  <div class="rule"></div>
+  <p class="names script">David &amp; Dorcas</p>
+  <p class="sub">Samedi 24 juillet 2027</p>
+  <form class="login" id="loginForm" autocomplete="off">
+    <label for="who" class="sub" style="margin:0">Entrez votre prénom et nom, ou votre code personnel</label>
+    <input id="who" required placeholder="Votre code" aria-describedby="err">
+    <button type="submit">Ouvrir mon invitation</button>
+    <p class="err" id="err" role="alert"></p>
+  </form>
+</section>
+
+<!-- ÉCRAN 2 : jeu -->
+<section id="game" class="hide">
+  <p class="sub" id="greet"></p>
+  <div id="unlocked"></div>
+  <div class="stage" id="stage"></div>
+  <p class="hint" id="hint" role="status"></p>
+  <div id="reward" class="reward hide">
+    <div class="script" style="font-size:38px">Félicitations !</div>
+    <p>Vous avez traversé toute la journée. Présentez ce code le jour J pour recevoir une surprise.</p>
+    <div class="code" id="code"></div>
+    <button class="btn" id="toProgram" type="button">Voir mon programme</button>
+  </div>
+  <p class="center"><button class="btn ghost" id="skip" type="button">Passer le jeu</button></p>
+</section>
+<div id="lights"></div>
+
+<!-- ÉCRAN 3 : programme + RSVP -->
+<section id="program" class="hide">
+  <h2 class="names center" id="progTitle"></h2>
+  <p class="sub">Votre programme du samedi 24 juillet 2027</p>
+  <div id="cards"></div>
+  <div class="rule"></div>
+  <h2 class="names center" style="font-size:36px">Vos invitations</h2>
+  <p class="sub">Touchez ou faites glisser pour tourner les pages.</p>
+  <div class="book" id="book" tabindex="0" aria-label="Livre des invitations, flèches gauche et droite pour tourner les pages"></div>
+  <div class="bookNav"><button class="btn ghost" id="prev" type="button">Page précédente</button><span id="pgn" aria-live="polite">1 / 4</span><button class="btn ghost" id="nextp" type="button">Page suivante</button></div>
+</section>
+
+</div>
+</main>
+
+<script>
+"use strict";
+/* ============ CONFIGURATION (à personnaliser) ============ */
+const SALT = "dd2027|";
+const STEPS = {
+  1:{title:"Cérémonie civile",time:"11h00",place:"Mairie de Marcoing",addr:"Place du Général-de-Gaulle, 59159 Marcoing, France"},
+  2:{title:"Discours de mariage",time:null,place:"Salle du Royaume des Témoins de Jéhovah",addr:null},
+  3:{title:"Vin d’honneur",time:null,place:"Salle des fêtes",addr:null},
+  4:{title:"Dîner et soirée dansante",time:null,place:"Salle des fêtes",addr:null}
+};
+/* Liste des invités valides : une empreinte SHA-256 par nom ou code (aucun nom en clair).
+   Tous les invités de cette liste vivent la même expérience : jeu complet + les 4 étapes.
+   OVERRIDES (optionnel) : restreindre les étapes d'un invité précis, ex. { "<empreinte>": [3,4] } */
+const VALID = [
+ "c9abb127b4fbda262a364151a75de133d13df7c9277bd94380491ea25c62c496", // David
+ "23a63b3f6c28df961b0961e436933f66937da45862415ef101cddafccc469314"  // Dorcas
+];
+const OVERRIDES = {};
+
+/* ============ OUTILS ============ */
+const $ = id => document.getElementById(id);
+const norm = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]/g,"");
+async function sha(s){
+  const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));
+  return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");
+}
+const show = id => ["welcome","game","program"].forEach(s => $(s).classList.toggle("hide", s!==id));
+let guest = null, hash = "";
+
+function cardHTML(n){
+  const s = STEPS[n];
+  const when = s.time ? s.time : "Horaire à venir";
+  const where = s.addr ? s.addr : "Adresse à venir";
+  const gps = s.addr ? `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(s.place+", "+s.addr)}` : "#";
+  return `<article class="card"><h3>${s.title}</h3>
+    <div class="time ${s.time?"":"todo"}">${when}</div>
+    <p>${s.place}<br><span class="${s.addr?"":"todo"}">${where}</span></p>
+    <a class="btn ghost" href="${gps}" target="_blank" rel="noopener" ${s.addr?"":'aria-disabled="true" tabindex="-1"'}>Itinéraire GPS</a></article>`;
+}
+
+/* ============ IDENTIFICATION ============ */
+$("loginForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const key = norm($("who").value);
+  hash = await sha(SALT + key);
+  guest = VALID.includes(hash) ? {steps: OVERRIDES[hash] || [1,2,3,4]} : null;
+  if(!guest){ $("err").textContent = "Nous ne trouvons pas cette invitation. Vérifiez l’orthographe ou utilisez votre code personnel."; return; }
+  $("err").textContent = "";
+  startGame();
+});
+
+/* ============ PROGRAMME + RSVP ============ */
+function showProgram(){
+  $("progTitle").textContent = "Boyei malamu";
+  $("cards").innerHTML = guest.steps.map(cardHTML).join("");
+  renderBook(); show("program"); window.scrollTo(0,0);
+}
+
+/* ============ JEU : 4 scènes + trou noir ============ */
+const stage=$("stage");
+const G='<svg viewBox="0 0 90 190" fill="none" stroke="#d8b45a" stroke-width="2"><circle cx="45" cy="22" r="14"/><path d="M20 60q0-16 25-16t25 16v100H20zM45 44v50M33 60l12 24 12-24"/></svg>';
+const B='<svg viewBox="0 0 90 190" fill="none" stroke="#d8b45a" stroke-width="2"><circle cx="45" cy="22" r="14"/><path d="M30 14q15-16 30 0l8 60M36 44l-6 34-22 106h74L60 78l-6-34"/><path d="M30 120l8 20-8 20M60 120l-8 20 8 20M45 100l-8 20 8 20 8-20z" stroke="#f1dc9b" stroke-dasharray="3 3"/></svg>';
+let seq=[],idx=0,gr,br,hole;
+const wait=(f,t)=>setTimeout(f,t);
+function mv(el,dx,dy=0,sc=1,t=1){el._dx=dx;el.style.transition=`transform ${t}s ease-in-out,opacity ${t}s`;el.style.transform=`translate(${dx}px,${dy}px) scale(${sc})`}
+function cx(el){const r=el.getBoundingClientRect(),s=stage.getBoundingClientRect();return r.left+r.width/2-s.left-s.width/2}
+function base(extra=""){stage.innerHTML=`<div class="hole" id="hole"></div>${extra}<div class="fig L" id="gr">${G}</div><div class="fig R" id="br">${B}</div>`;gr=$("gr");br=$("br");hole=$("hole")}
+function cord(){ // tresse de trois fils rouges : lui, elle et Dieu (Ecclésiaste 4:12)
+  const W=stage.clientWidth,h=Math.min(95,W/2-20),y=70,N=160,col=["#e04848","#b02a2a","#f08a7e"],runs=[];
+  for(let k=0;k<3;k++){let cur=null;
+    for(let i=0;i<=N;i++){const a=i/N*Math.PI*8+k*2.094,d=Math.cos(a),pt=[W/2-h+2*h*i/N,y+14*Math.sin(a)];
+      if(!cur||(d>0)!==cur.f){const prev=cur&&cur.pts[cur.pts.length-1];cur={k,f:d>0,pts:prev?[prev]:[]};runs.push(cur)}
+      cur.pts.push(pt)}}
+  const path=r=>"M"+r.pts.map(p=>p[0].toFixed(1)+" "+p[1].toFixed(1)).join("L");
+  const draw=f=>runs.filter(r=>r.f===f).map(r=>`<path d="${path(r)}" stroke="#062619" stroke-width="10" stroke-linecap="butt" stroke-linejoin="round"/><path d="${path(r)}" stroke="${col[r.k]}" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>`).join("");
+  stage.insertAdjacentHTML("beforeend",`<svg class="cord" viewBox="0 0 ${W} 300" width="${W}" height="300" fill="none" aria-hidden="true">${draw(false)}${draw(true)}</svg>`);
+  $("hint").textContent="« Le cordon à trois fils ne se rompt pas facilement. » — Ecclésiaste 4:12";
+}
+function jump(){ // trou noir : les mariés sautent, puis la carte apparaît
+  hole.classList.add("open");
+  wait(()=>[gr,br].forEach(f=>{f.style.transition="";mv(f,(f._dx||0)-cx(f),70,.05,.9);f.style.opacity=0}),700);
+  wait(()=>{hole.classList.remove("open");next()},1900);
+}
+function startGame(){
+  seq=guest.steps.includes(1)?guest.steps:[1,...guest.steps];idx=0;$("unlocked").innerHTML="";$("reward").classList.add("hide");$("lights").classList.remove("on");
+  $("greet").textContent="Boyei malamu ! Aidez les mariés à traverser leur journée.";show("game");scene();
+}
+function next(){if(guest.steps.includes(seq[idx])){const u=$("unlocked");u.insertAdjacentHTML("beforeend",cardHTML(seq[idx]));if(idx+1<seq.length)wait(()=>u.lastElementChild.scrollIntoView({behavior:"smooth",block:"center"}),100)}idx++;idx<seq.length?scene():finish()}
+function finish(){$("hint").textContent="";$("code").textContent="BOYEI-"+hash.slice(0,5).toUpperCase();$("reward").classList.remove("hide");$("reward").scrollIntoView({behavior:"smooth",block:"center"})}
+function scene(){$("hint").textContent=HINTS[seq[idx]];SCENES[seq[idx]]()}
+const HINTS={1:"Glissez chaque alliance vers un marié.",2:"Touchez le livre pour l’ouvrir.",3:"Touchez la bouteille 5 fois, vite !",4:"Touchez le gâteau 5 fois, vite !"};
+const SCENES={
+1(){base('<div class="ring" id="r1" style="left:calc(50% - 64px)"></div><div class="ring" id="r2" style="left:calc(50% + 8px)"></div>');
+  let n=0;
+  [$("r1"),$("r2")].forEach(r=>{let d=null,ox=0,oy=0;
+    r.onpointerdown=e=>{r.setPointerCapture(e.pointerId);d={x:e.clientX-ox,y:e.clientY-oy};r.classList.add("t")};
+    r.onpointermove=e=>{if(!d)return;ox=e.clientX-d.x;oy=e.clientY-d.y;r.style.transform=`translate(${ox}px,${oy}px)`};
+    r.onpointerup=r.onpointercancel=()=>{if(!d)return;d=null;const q=r.getBoundingClientRect(),x=q.left+28,y=q.top+28;
+      const f=[gr,br].find(f=>{const b=f.getBoundingClientRect();return !f.has&&x>b.left-30&&x<b.right+30&&y>b.top-30&&y<b.bottom+30});
+      if(f){f.has=1;r.classList.remove("t");r.style.animation="none";r.style.cssText+=";left:14px;top:80px;transform:none;animation:none";f.appendChild(r);r.onpointerdown=null;
+        if(++n===2){$("hint").textContent="";wait(()=>{mv(gr,-cx(gr)-26);mv(br,-cx(br)+26)},300);
+          wait(()=>stage.insertAdjacentHTML("beforeend",'<div class="heart">♡</div>'),1400);wait(jump,2400)}}
+      else{ox=oy=0;r.classList.remove("t");r.style.transition="transform .3s";r.style.transform=""}}});
+},
+2(){base('<div class="chair" style="right:4%"></div><div class="chair" style="right:calc(4% + 80px)"></div><div class="prop podium" id="pod" style="left:4%"><svg viewBox="0 0 120 210" fill="none" stroke="#d8b45a" stroke-width="2"><g id="orat"><circle cx="60" cy="40" r="14"/><path d="M38 100q0-40 22-48t22 48M60 54v30"/></g><path d="M20 120h80l-8 90H28z"/><g id="book"><path d="M30 118l30-12 30 12-30 12z" fill="#0b3d2a"/></g></svg></div>');
+  gr.style.bottom="2px";br.style.bottom="2px";gr.style.left=br.style.left="auto";gr.style.right="calc(4% + 80px)";br.style.right="4%";gr.style.transform=br.style.transform="scale(.7)";gr.style.transformOrigin=br.style.transformOrigin="bottom";
+  const p=$("pod");p.tabIndex=0;p.setAttribute("role","button");p.setAttribute("aria-label","Ouvrir le livre");
+  const go=()=>{p.onclick=null;$("book").classList.add("glow");$("book").innerHTML='<path d="M30 118l30 12 30-12v-14l-30 12-30-12z" fill="#f1dc9b"/>';$("orat").classList.add("nod");
+    $("hint").textContent="";wait(()=>{[gr,br].forEach((f,i)=>{f.style.transformOrigin="";mv(f,(f._dx||0)+(i?40:-40)-cx(f),0,1,1.2)})},900);wait(cord,2300);wait(()=>{const c=stage.querySelector(".cord");c&&c.classList.add("out");$("hint").textContent=""},5300);wait(jump,5900)};
+  p.onclick=go;p.onkeydown=e=>{if(e.key==="Enter")go()};
+},
+3(){base('<div class="gauge"><i id="gg"></i></div><div class="prop" id="bot" tabindex="0" role="button" aria-label="Bouteille de champagne" style="left:calc(50% - 30px);bottom:14px;width:60px;height:150px"><svg viewBox="0 0 60 150" fill="#0b3d2a" stroke="#d8b45a" stroke-width="2"><path d="M24 0h12v40l12 30v78H12V70l12-30z"/><path d="M12 100h36" /></svg></div><svg style="position:absolute;left:calc(50% + 56px);bottom:12px;width:46px;height:70px" viewBox="0 0 46 70" fill="none" stroke="#d8b45a" stroke-width="2"><path d="M4 2h38v20q0 14-19 18-19-4-19-18zM23 40v22M10 68h26"/></svg><div class="liq" id="liq"></div>');
+  let n=0;const b=$("bot"),pop=()=>{n++;b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake");$("gg").style.width=n*20+"%";
+    if(n===5){b.onclick=null;$("hint").textContent="";stage.insertAdjacentHTML("beforeend",'<div class="cork" style="top:40px"></div>');$("liq").style.height="28px";wait(jump,1800)}};
+  b.onclick=pop;b.onkeydown=e=>{if(e.key==="Enter")pop()};
+},
+4(){base('<div class="gauge"><i id="gg"></i></div><div class="prop" id="cake" tabindex="0" role="button" aria-label="Gâteau" style="left:calc(50% - 60px);bottom:14px;width:120px;height:170px"><svg viewBox="0 0 120 170" fill="#0b3d2a" stroke="#d8b45a" stroke-width="2"><rect x="10" y="120" width="100" height="45" rx="4"/><rect x="25" y="78" width="70" height="42" rx="4"/><rect x="40" y="42" width="40" height="36" rx="4"/><path d="M60 42V22M60 22q8-8 0-14-8 6 0 14" /><path d="M10 140h100M25 98h70" stroke-dasharray="4 4"/></svg></div>');
+  const boom=()=>{const c=$("cake");c.onclick=null;c.classList.add("boom");$("hint").textContent="";
+    const col=["#d8b45a","#f1dc9b","#ff7a7a","#7ad0ff","#fff","#9affc1"];
+    for(let i=0;i<60;i++)stage.insertAdjacentHTML("beforeend",`<i class="conf" style="left:${Math.random()*100}%;background:${col[i%6]};animation-duration:${1.5+Math.random()*1.5}s;animation-delay:${Math.random()*.6}s"></i>`);
+    stage.insertAdjacentHTML("beforeend",'<div class="disco"></div>');$("lights").classList.add("on");
+    [gr,br].forEach(f=>f.classList.add("dance"));wait(next,1600)};
+  let n=0;const tap=()=>{const c=$("cake");c.classList.remove("shake");void c.offsetWidth;c.classList.add("shake");$("gg").style.width=++n*20+"%";if(n===5){c.onclick=c.onkeydown=null;$("gg").parentNode.remove();boom()}};$("cake").onclick=tap;$("cake").onkeydown=e=>{if(e.key==="Enter")tap()};
+}};
+$("skip").onclick=showProgram;
+$("toProgram").addEventListener("click",()=>{$("lights").classList.remove("on");showProgram()});
+
+/* ============ LIVRE DES 4 INVITATIONS ============ */
+/* Remplacez src par l'adresse de votre vraie image (ex. "img/invitation1.jpg"). Tant que src est null, une image fictive s'affiche. */
+const INVITE_IMAGES=[
+ {src:null,alt:"Invitation : cérémonie civile",title:"Cérémonie civile"},
+ {src:null,alt:"Invitation : discours de mariage",title:"Discours de mariage"},
+ {src:null,alt:"Invitation : vin d’honneur",title:"Vin d’honneur"},
+ {src:null,alt:"Invitation : dîner et soirée dansante",title:"Dîner et soirée dansante"}];
+function fakeImg(i,t){const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400"><rect width="300" height="400" fill="#0b3d2a"/><rect x="14" y="14" width="272" height="372" fill="none" stroke="#d8b45a" stroke-width="2"/><rect x="22" y="22" width="256" height="356" fill="none" stroke="#d8b45a" stroke-opacity=".5"/><text x="150" y="120" text-anchor="middle" font-family="Georgia,serif" font-size="22" fill="#f1dc9b">David &amp; Dorcas</text><text x="150" y="200" text-anchor="middle" font-family="Georgia,serif" font-size="26" fill="#d8b45a">${t}</text><text x="150" y="250" text-anchor="middle" font-family="Georgia,serif" font-size="30" fill="#d8b45a">♡</text><text x="150" y="330" text-anchor="middle" font-family="Georgia,serif" font-size="14" font-style="italic" fill="#f6efdc">Image ${i+1} sur 4 — à remplacer</text></svg>`;return "data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg)}
+let bk=0,bookBuilt=false;
+function renderBook(){
+  const b=$("book");if(bookBuilt)return;bookBuilt=true;
+  b.innerHTML=INVITE_IMAGES.map((p,i)=>`<div class="leaf"><div class="face"><img src="${p.src||fakeImg(i,p.title)}" alt="${p.alt}" draggable="false"></div><div class="face back" aria-hidden="true"></div></div>`).join("");
+  setBook(0);
+}
+function setBook(n){
+  bk=Math.max(0,Math.min(INVITE_IMAGES.length-1,n));const N=INVITE_IMAGES.length;
+  [...$("book").children].forEach((l,i)=>{l.classList.toggle("flip",i<bk);l.style.zIndex=i<bk?10+i:N-i});
+  $("pgn").textContent=(bk+1)+" / "+N;$("prev").disabled=bk===0;$("nextp").disabled=bk===N-1;
+}
+(()=>{const b=$("book");let x0=null;
+  b.addEventListener("pointerdown",e=>{x0=e.clientX});
+  b.addEventListener("pointerup",e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;
+    if(Math.abs(dx)>40)setBook(bk+(dx<0?1:-1));
+    else{const r=b.getBoundingClientRect();setBook(bk+(e.clientX>r.left+r.width/2?1:-1))}});
+  b.addEventListener("pointercancel",()=>x0=null);
+  b.addEventListener("keydown",e=>{if(e.key==="ArrowRight")setBook(bk+1);if(e.key==="ArrowLeft")setBook(bk-1)});
+  $("prev").onclick=()=>setBook(bk-1);$("nextp").onclick=()=>setBook(bk+1);})();
+</script>
+</body>
+</html>
